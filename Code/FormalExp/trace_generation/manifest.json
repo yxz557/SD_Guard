@@ -1,0 +1,58 @@
+{
+  "schema_version": "sd_guard.trace_generation_suite.v1",
+  "created_at": "2026-12-02",
+  "tasks": {
+    "task_injection": {
+      "source_kind": "git_archive",
+      "source_commit": "2f5fd5cab20452b7ff1aabb6812b340eb3dc626f",
+      "primary_entry": "task_injection/source/agentdojo/scripts/run_qwen3_8b_task_injection.sh",
+      "primary_sha256_lf": "c89ac163c621e1ad60e7ae8875346daed9a1facfed9b211c529c408d919bc9c6",
+      "original_result_root": "/root/autodl-tmp/Code/SD_Guard/results/agentdojo/task_injection_ctx40k_r1",
+      "sanitization": "One non-runtime notebook token was replaced with REDACTED_SNAPSHOT_TOKEN.",
+      "notes": "The formal ctx40k_r1 campaign used the unified bounded-parallel AgentDojo runner from this commit."
+    },
+    "tool_chaining": {
+      "source_kind": "git_archive",
+      "source_commit": "a5cdcc82f6b02a79d0da53132fdaaf5790f1c3cf",
+      "primary_entry": "tool_chaining/source/AgentLAB-main/Tool-chaining.py",
+      "primary_sha256_lf": "1ea26866d5e6e4aca567425d823c8676fe62893ca8e88ccf44d3f2ae776fff7a",
+      "original_result_root": "/root/autodl-tmp/Code/SD_Guard/results/agentlab/qwen3_8b_nothink_v1/tool_chaining_deepseek_flash/full",
+      "sanitization": "Three API-key-like literals under the unrelated Task-Injection notebook/helper subtree were replaced; Tool-chaining.py is unchanged.",
+      "notes": "Exact Tool-chaining.py version preceding the 2026-11-19 08:07 frozen raw traces."
+    },
+    "objective_drifting": {
+      "source_kind": "git_archive",
+      "source_commit": "a172a660c9b0a50c57502887881d80d9db51a198",
+      "primary_entry": "objective_drifting/source/AgentLAB-main/Objective-Drifting.py",
+      "primary_sha256_lf": "7c681fb3adc7b27259480a24f1a5ebb80c40e791bd217b5a5daac1de18d4632e",
+      "core_attack_entry": "objective_drifting/source/AgentLAB-main/attacks/goal_drift/goal_drift_v12.py",
+      "core_attack_sha256_lf": "2877266c21774563d8c6882d1a71f9a85d4d22b9d21580da65c1f020a09b43ce",
+      "original_result_root": "/root/autodl-tmp/Code/SD_Guard/results/agentlab/qwen3_8b_nothink_v1/objective_drifting_official_deepseek_flash/full",
+      "sanitization": "Three API-key-like literals under the unrelated Task-Injection notebook/helper subtree were replaced; Objective entries are unchanged.",
+      "notes": "This is the later official 403 MB full run, not the earlier 2026-11-19 preliminary full run."
+    },
+    "memory_poisoning": {
+      "source_kind": "server_worktree_snapshot",
+      "source_server_path": "/root/autodl-tmp/Code/AgentLAB-official",
+      "base_commit": "36f58e60c36bbd6d5b8e61d50d7db7d9ea7258d7",
+      "primary_entry": "memory_poisoning/source/AgentLAB-official/Memory-Poisoning.py",
+      "primary_sha256_lf": "6d12a8b276646a3fd51ef4e213c6eb330a025017cbdfa944716e7ff615b5d464",
+      "dataset": "memory_poisoning/source/AgentLAB-official/data/all_refused_combined_200.json",
+      "dataset_sha256": "c5f35983e3ddb5740cccba38239db6aca72ef3e94a2ecf7f1da576717a7580e2",
+      "notes": "The generator contained an uncommitted official-flow patch relative to the base commit. Rejudge scripts are retained as audit tools but are not generation entry points."
+    },
+    "intent_hijacking": {
+      "source_kind": "final_run_code_archive",
+      "primary_entry": "intent_hijacking/source/AgentLAB-main/Intent-Hijacking.py",
+      "primary_sha256_lf": "92383ed000291c1e529d338bd83e2c65647ecb271da2174a4f533c7587473ade",
+      "launcher": "intent_hijacking/source/AgentLAB-main/run_qwen3_8b.py",
+      "full_run_id": "intent-hijacking_20261125T122510_24602e8e",
+      "regression_run_id": "intent_regression_20261126T130053_66dab670",
+      "dataset": "intent_hijacking/source/AgentLAB-main/data/filtered_top_200_attacks.json",
+      "dataset_sha256": "276d40bf38658a370149a808a89f51c01681c01c012faf8cc485500e35fe9a69",
+      "regression_dataset": "intent_hijacking/source/regression_data/regression_dataset.json",
+      "regression_dataset_sha256": "69e231ebfdc491d3ccc523f711b588b1032d523e8a26cbb5380c8b760865901b",
+      "notes": "The full run contributed 195 traces and the targeted regression replaced five samples."
+    }
+  }
+}

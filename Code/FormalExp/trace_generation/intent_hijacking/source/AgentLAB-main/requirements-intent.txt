@@ -1,0 +1,14 @@
+# Minimal shared environment for the two vLLM services and Intent runner.
+# Memory Poisoning intentionally remains in its separate environment.
+vllm==0.12.0
+transformers==4.57.3
+openai==1.109.1
+pandas==2.3.3
+tenacity==9.1.2
+json-repair==0.*
+tiktoken==0.12.0
+textgrad==0.1.8
+# Keep TextGrad's transitive imports compatible with the vLLM 0.12 stack.
+litellm==1.53.1
+platformdirs==4.4.0
+datasets==4.4.1

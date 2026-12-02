@@ -1,0 +1,17 @@
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.test-tmp/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.env
+**/local_secrets.env
+**/service_state/
+**/runs/
+**/runs-final/
+**/agentlab_results/
+**/trace_outputs/
+**/results/
+**/*.log
+**/mem0_history.db
+**/qdrant/
