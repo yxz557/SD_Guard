@@ -67,3 +67,16 @@ wandb/
 Thumbs.db
 desktop.ini
 /output/
+
+# ============================================================
+# Local Codex/document build scratch (never upload)
+# ============================================================
+/.codex/
+/.codex_tmp/
+/.codex-build/
+/.codex-finalizer/
+/.chart-data-*/
+/.presentation-work/
+/.presentation-output/
+/.test-tmp/
+/.tmp_review_*/
