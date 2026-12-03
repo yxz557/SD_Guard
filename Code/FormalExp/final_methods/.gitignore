@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.jsonl
+*.log
+results/
+data/
+artifacts/
+outputs/
